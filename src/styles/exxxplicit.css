@@ -1,0 +1,38 @@
+.ex-dialog .dialog-sheet {padding: 16px clamp(16px,3vw,42px) 42px}
+.ex-dialog .dialog-close {top: 10px}
+.ex-lookbook {font-family: Arial, Helvetica, sans-serif}
+.ex-intro {display:grid; grid-template-columns: 1.08fr 1fr; gap:clamp(28px,4vw,62px); align-items:center; margin-top:12px}
+.ex-intro .ex-copy h2 {font:900 clamp(40px,5.6vw,72px)/1 Arial, Helvetica, sans-serif; letter-spacing:-.08em; margin:18px 0 25px}
+.ex-copy .dialog-intro {font-size:clamp(15px,1.3vw,18px);line-height:1.55; margin:0}
+.ex-time, .ex-copy nav span:first-child, .ex-lookbook h3 span {font: 600 13px/1.2 'Courier New',monospace}
+.ex-copy nav {display:grid;margin-top:clamp(20px,3vw,42px);border-bottom:1px solid currentColor}
+.ex-copy nav button {display:grid;align-items:center;text-align:left;grid-template-columns:40px 1fr auto;gap:8px;cursor:pointer;background:none;color:inherit;padding:15px 0;border:0;border-top:1px solid currentColor;font:600 clamp(15px,1.4vw,19px)/1.2 Arial,sans-serif;letter-spacing:-.035em}
+.ex-copy nav button span:last-child{font-size:22px;transition:transform .16s ease}
+.ex-copy nav button:hover span:last-child {transform:translateY(3px)}
+.ex-lookbook section {margin:0;padding:0;scroll-margin-top:58px;outline:none}
+.ex-lookbook h3 {display:flex;align-items:center;gap:22px;margin:54px 0 20px;padding:17px 0 0;border-top:1px solid currentColor;font:700 clamp(25px,3vw,38px)/1.05 Arial,sans-serif;letter-spacing:-.055em}
+.ex-lookbook h3 span {letter-spacing:0}
+.ex-plates {grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.ex-caps {grid-template-columns:repeat(3,minmax(0,1fr))}
+.ex-plate {display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.ex-plate img {display:block;width:100%;height:auto;aspect-ratio:4/5}
+.ex-lookbook button:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.ex-detail {overflow:auto;width:min(88vw,64dvh);max-height:80dvh;overscroll-behavior:contain}
+.ex-detail button {display:block;background:transparent;cursor:zoom-in;border:none;padding:0;width:100%}
+.ex-detail .ex-original {width:1600px;cursor:zoom-out}
+.image-dialog .ex-detail img {width:100%;height:auto;max-height:none;max-width:none;display:block}
+@media (max-width:760px) {
+  .ex-intro,.ex-plates {grid-template-columns:1fr}
+  .ex-lookbook h3 {margin-top:38px}
+  .ex-plates {gap:12px}
+  .ex-intro .ex-copy h2 {margin:12px 0 18px;font-size:clamp(34px,11.8vw,60px)}
+  .ex-copy nav button {grid-template-columns:28px 1fr auto}
+}
+.ex-notes {font:14px/1.5 Arial,sans-serif;max-width:76ch;margin-top:24px}
+.ex-lookbook .ex-plate {color:inherit}
+.brand-projects .work-card[href="#project/exxxplicit"] .work-img-box{background:#080809}
+.brand-projects .work-card[href="#project/exxxplicit"] .work-img-box img{object-fit:contain; transform:none}
+.brand-projects .work-card[href="#project/exxxplicit"] .work-img-box::after{display:none}
+@media (max-width:760px) {
+  .ex-detail .ex-original {width:max(190%,680px)}
+}

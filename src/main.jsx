@@ -1,5 +1,6 @@
 import React,{useState,useEffect,useRef,lazy,Suspense,useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
+import Exxxplicit, {PrintDetail} from './Exxxplicit.jsx';
 import content from './data/content.json';
 import assets from './data/assets.json';
 import './styles/navigation.css';
@@ -52,8 +53,8 @@ function App(){
  <details className="journey-disclosure" id="journey" open={expanded==='journey'}><summary onClick={e=>toggleSection(e,'journey')}>{it?'Il mio percorso':'My journey'} <span aria-hidden="true">+</span></summary><div id="journey-panel"><Markup html={content.templates[lang].story}/></div></details>
  <section className="home-contact" id="contact"><div className="contact-box"><div><h3>{t('home_contact_heading')}</h3><p>{t('home_contact_sub')}</p></div><a className="btn-alt" href="mailto:schianoski98@gmail.com">{t('home_contact_btn')} ↗</a></div></section>
  </main><footer className="future-footer"><a href="#home">ALESSANDRO SCHIANO</a><span>GRAPHIC & VISUAL DESIGN</span><a href="mailto:schianoski98@gmail.com">{t('extra_9')}</a><a href="#home">{t('extra_10')}</a></footer>
- {activeProject&&<Dialog key={activeProject.id} onClose={closeProject} label={it?'Chiudi progetto':'Close project'}><span className="eyebrow">{activeProject.type==='artwork'?'ARTWORK / EDITORIAL SERIES':'BRAND IDENTITY / CASE STUDY'}</span><h2>{activeProject.name}</h2><p className="dialog-intro">{t(activeProject.detailKey)}</p><p className="dialog-category">{activeProject.category}</p><div className="case-gallery">{activeProject.images.map((item,i)=>{const alt=it?item.alt:(item.altEn||item.alt);return <button key={item.src} type="button" onClick={()=>setImage({...item,alt})} aria-label={`${it?'Ingrandisci':'Enlarge'} ${alt}`}><Image source={item.src} alt={alt} loading={i===0?'eager':'lazy'}/></button>})}</div></Dialog>}
- {image&&<Dialog className="image-dialog" onClose={()=>setImage(null)} label={it?'Chiudi immagine':'Close image'}><Image source={image.src} alt={image.alt} loading="eager"/></Dialog>}
+ {activeProject&&<Dialog className={activeProject.id==='exxxplicit'?'ex-dialog':''} key={activeProject.id} onClose={closeProject} label={it?'Chiudi progetto':'Close project'}>{activeProject.id==='exxxplicit'?<Exxxplicit project={activeProject} it={it} intro={t(activeProject.detailKey)} open={setImage} Image={Image}/>:<><span className="eyebrow">{activeProject.type==='artwork'?'ARTWORK / EDITORIAL SERIES':'BRAND IDENTITY / CASE STUDY'}</span><h2>{activeProject.name}</h2><p className="dialog-intro">{t(activeProject.detailKey)}</p><p className="dialog-category">{activeProject.category}</p><div className="case-gallery">{activeProject.images.map((item,i)=>{const alt=it?item.alt:(item.altEn||item.alt);return <button key={item.src} type="button" onClick={()=>setImage({...item,alt})} aria-label={`${it?'Ingrandisci':'Enlarge'} ${alt}`}><Image source={item.src} alt={alt} loading={i===0?'eager':'lazy'}/></button>})}</div></>}</Dialog>}
+ {image&&<Dialog className="image-dialog" onClose={()=>setImage(null)} label={it?'Chiudi immagine':'Close image'}>{image.lookbook?<PrintDetail Image={Image} image={image} it={it}/>:<Image source={image.src} alt={image.alt} loading="eager"/>}</Dialog>}
  </>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
